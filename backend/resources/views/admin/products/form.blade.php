@@ -85,11 +85,34 @@
     </section>
 
     <section class="card">
-        <h2>Visibilidade</h2>
-        <p class="hint">Ocultos somem da loja. Destaques entram na página inicial.</p>
-        <label class="check"><input type="checkbox" name="active" value="1" @checked(old('active', $product->active ?? true))> Visível na loja</label>
-        <label class="check"><input type="checkbox" name="featured" value="1" @checked(old('featured', $product->featured))> Destaque na página inicial</label>
+        <h2>Visibilidade na loja</h2>
+        <p class="hint">Desmarque para ocultar a peça da loja e do carrinho. Destaque aparece na grade da página inicial (só se estiver visível).</p>
+        <label class="check">
+            <input type="checkbox" name="active" value="1" id="product-active" @checked(old('active', $product->active ?? true))>
+            Visível na loja
+        </label>
+        <label class="check">
+            <input type="checkbox" name="featured" value="1" id="product-featured" @checked(old('featured', $product->featured))>
+            Destaque na página inicial
+        </label>
     </section>
+    <script>
+        (function () {
+            var active = document.getElementById("product-active");
+            var featured = document.getElementById("product-featured");
+            if (!active || !featured) return;
+            function sync() {
+                if (!active.checked) {
+                    featured.checked = false;
+                    featured.disabled = true;
+                } else {
+                    featured.disabled = false;
+                }
+            }
+            active.addEventListener("change", sync);
+            sync();
+        })();
+    </script>
 
     <div class="form-actions">
         <button type="submit">Salvar produto</button>

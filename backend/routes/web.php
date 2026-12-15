@@ -35,6 +35,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/produtos', [ProductController::class, 'store'])->name('products.store');
     Route::get('/produtos/{product}/editar', [ProductController::class, 'edit'])->name('products.edit');
     Route::put('/produtos/{product}', [ProductController::class, 'update'])->name('products.update');
+    Route::post('/produtos/{product}/visibilidade', [ProductController::class, 'toggleActive'])->name('products.toggle-active');
+    Route::post('/produtos/{product}/destaque', [ProductController::class, 'toggleFeatured'])->name('products.toggle-featured');
     Route::delete('/produtos/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
 
     Route::get('/processo', [ProcessStepController::class, 'index'])->name('steps.index');

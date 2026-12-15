@@ -59,6 +59,31 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('status', 'Produto removido.');
     }
 
+    public function toggleActive(Product $product)
+    {
+        $product->forceFill(['active' => ! $product->active])->save();
+        if (! $product->active && $product->featured) {
+            $product->forceFill(['featured' => false])->save();
+        }
+
+        return back()->with('status', $product->active
+            ? $product->name.' voltou a aparecer na loja.'
+            : $product->name.' foi ocultado da loja.');
+    }
+
+    public function toggleFeatured(Product $product)
+    {
+        if (! $product->active && ! $product->featured) {
+            return back()->with('status', 'Ative a peça na loja antes de marcar como destaque.');
+        }
+
+        $product->forceFill(['featured' => ! $product->featured])->save();
+
+        return back()->with('status', $product->featured
+            ? $product->name.' entrou nos destaques da página inicial.'
+            : $product->name.' saiu dos destaques.');
+    }
+
     private function validated(Request $request, bool $imageOptional = false): array
     {
         $request->validate([
