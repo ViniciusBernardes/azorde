@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Oficinas de cerâmica no AZORDE Estúdio — modelagem e esmaltação com Isabela Malheiros."
+    />
+    <title>Oficinas — AZORDE Estúdio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <p class="announce">Vagas limitadas · inscrição com confirmação pelo ateliê</p>
+
+    <header class="header">
+      <div class="header__bar">
+        <a class="brand" href="/" aria-label="AZORDE Estúdio — início">
+          <img src="../assets/logo-azorde-estudio.png" width="150" height="42" alt="AZORDE Estúdio" />
+        </a>
+        <nav class="nav" id="menu" aria-label="Menu principal">
+          <ul>
+            <li><a href="/">Início</a></li>
+            <li><a href="/produtos/">Peças</a></li>
+            <li><a href="/oficinas/">Oficinas</a></li>
+            <li><a href="/#atelie">Ateliê</a></li>
+            <li><a href="/#galeria">Galeria</a></li>
+            <li><a href="/#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div class="header__tools">
+          <a class="account-link" data-account href="/conta">Conta</a>
+          <a class="cart-link" href="/carrinho/" aria-label="Abrir carrinho">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M6 6h15l-1.5 9h-12z" />
+              <path d="M6 6 5 3H2" />
+              <circle cx="9" cy="20" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="cart-link__count" data-cart-count hidden>0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo" class="workshops-page">
+      <section class="workshops-intro" aria-labelledby="oficinas-titulo">
+        <div class="wrap workshops-intro__grid">
+          <div class="workshops-intro__copy">
+            <p class="eyebrow">Azorde Estúdio</p>
+            <h1 id="oficinas-titulo">Oficinas</h1>
+            <p class="workshops-intro__lead">
+              Dois encontros de modelagem e esmaltação, no ritmo do ateliê.
+              Material, queima e acompanhamento inclusos.
+            </p>
+            <a class="btn btn--inline" href="#inscricao">Inscrever-se</a>
+          </div>
+          <figure class="workshops-intro__visual">
+            <img
+              src="../assets/oficinas/kit-cafe-capa.jpg"
+              alt="Peças de cerâmica do kit café da manhã, com esmalte verde e bege"
+              width="900"
+              height="1120"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap workshops-board" aria-label="Oficinas abertas">
+        <div id="workshops-list" class="workshops-list" aria-live="polite">
+          <p class="workshops-loading">Carregando oficinas…</p>
+        </div>
+      </section>
+
+      <section class="workshop-enroll" id="inscricao" aria-labelledby="inscricao-titulo">
+        <div class="wrap workshop-enroll__layout">
+          <aside class="workshop-enroll__aside">
+            <p class="eyebrow">Inscrição</p>
+            <h2 id="inscricao-titulo">Dados cadastrais</h2>
+            <p>
+              Preencha os dados e escolha Pix ou cartão. A vaga é confirmada após o pagamento na InfinitePay.
+            </p>
+            <ol class="workshop-enroll__steps">
+              <li>Escolha a oficina</li>
+              <li>Informe seus dados</li>
+              <li>Pague com Pix ou cartão</li>
+            </ol>
+            <div id="workshop-enroll-summary" class="workshop-enroll__summary" hidden></div>
+          </aside>
+
+          <div class="workshop-enroll__panel">
+            <form id="workshop-enroll-form" class="workshop-form" novalidate>
+              <fieldset>
+                <legend>Oficina</legend>
+                <label class="visually-hidden" for="workshop_slug">Oficina</label>
+                <select id="workshop_slug" name="workshop_slug" required></select>
+              </fieldset>
+
+              <fieldset>
+                <legend>Seus dados</legend>
+                <div class="workshop-form__grid">
+                  <div>
+                    <label for="name">Nome completo</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required />
+                  </div>
+                  <div>
+                    <label for="phone">WhatsApp</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(38) 99999-9999" required />
+                  </div>
+                  <div>
+                    <label for="email">E-mail</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required />
+                  </div>
+                  <div>
+                    <label for="cpf">CPF <span class="soft">opcional</span></label>
+                    <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" />
+                  </div>
+                </div>
+                <label for="notes">Observação <span class="soft">opcional</span></label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Horário, experiência prévia ou outra informação útil"></textarea>
+              </fieldset>
+
+              <fieldset>
+                <legend>Pagamento (InfinitePay)</legend>
+                <label class="workshop-pay-option">
+                  <input type="radio" name="payment_method" value="pix" checked />
+                  <span>Pix</span>
+                </label>
+                <label class="workshop-pay-option">
+                  <input type="radio" name="payment_method" value="card" />
+                  <span>Cartão de crédito</span>
+                </label>
+              </fieldset>
+
+              <p id="workshop-enroll-status" class="workshop-form__status" hidden></p>
+              <div id="workshop-pay-panel" class="workshop-pay-panel" hidden></div>
+
+              <div class="workshop-form__actions">
+                <button class="btn" type="submit">Pagar e confirmar inscrição</button>
+                <p class="workshop-form__fine">Você será redirecionado ao checkout da InfinitePay. Sem API Key/handle no painel, a inscrição não inicia.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__grid">
+        <div>
+          <img class="footer__logo" src="../assets/logo-azorde-estudio.png" width="140" height="40" alt="AZORDE Estúdio" />
+          <p>Mais do que peças, momentos que ficam.</p>
+        </div>
+        <div>
+          <h2>Ateliê</h2>
+          <ul>
+            <li><a href="/produtos/">Peças</a></li>
+            <li><a href="/oficinas/">Oficinas</a></li>
+            <li><a href="/#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contato</h2>
+          <ul>
+            <li><a href="https://wa.me/5538997351632">WhatsApp</a></li>
+            <li><a href="mailto:azorde.estudio@gmail.com">E-mail</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__legal">© <span id="year"></span> AZORDE Estúdio.</p>
+    </footer>
+
+    <script src="../js/store.js" defer></script>
+    <script src="../js/account.js" defer></script>
+    <script src="../js/workshops.js" defer></script>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

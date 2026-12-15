@@ -40,6 +40,8 @@ class SiteFields
             'caixa_comprimento' => ['Caixa padrão — comprimento (cm)', 'text'],
             'caixa_largura' => ['Caixa padrão — largura (cm)', 'text'],
             'caixa_altura' => ['Caixa padrão — altura (cm)', 'text'],
+            'infinitepay_api_key' => ['API Key InfinitePay (inchk_…)', 'secret'],
+            'infinitepay_handle' => ['InfiniteTag (sem o $)', 'text'],
         ];
     }
 

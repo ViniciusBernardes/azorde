@@ -22,6 +22,7 @@
                 'main' => ['frete_aproximado', 'cep_origem', 'melhor_envio_token', 'melhor_envio_servicos'],
                 'defaults' => ['peso_padrao_gramas', 'caixa_comprimento', 'caixa_largura', 'caixa_altura'],
             ],
+            'Pagamento — InfinitePay' => ['infinitepay_api_key', 'infinitepay_handle'],
         ];
     @endphp
     @foreach ($groups as $title => $keys)
@@ -48,6 +49,17 @@
                         </div>
                     @endforeach
                 </div>
+            @elseif ($title === 'Pagamento — InfinitePay')
+                <p class="hint">Habilite o Checkout Integrado no app InfinitePay. API Key começa com <code>inchk_</code>. Handle = InfiniteTag sem o $. Webhook: <code>/api/infinitepay/webhook</code></p>
+                @foreach ($keys as $key)
+                    @php [$label, $type] = $fields[$key]; @endphp
+                    <label for="{{ $key }}">{{ $label }}</label>
+                    @if ($type === 'secret')
+                        <input id="{{ $key }}" name="{{ $key }}" type="password" value="" autocomplete="new-password" placeholder="Deixe em branco para manter o atual">
+                    @else
+                        <input id="{{ $key }}" name="{{ $key }}" type="text" value="{{ old($key, $values[$key] ?? '') }}" placeholder="sua-infinitetag">
+                    @endif
+                @endforeach
             @else
                 @foreach ($keys as $key)
                     @php [$label, $type] = $fields[$key]; @endphp

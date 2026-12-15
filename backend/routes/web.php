@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProcessStepController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\WorkshopController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/admin');
@@ -53,6 +54,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/pedidos', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/pedidos/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::put('/pedidos/{order}', [OrderController::class, 'update'])->name('orders.update');
+
+    Route::get('/oficinas', [WorkshopController::class, 'index'])->name('workshops.index');
+    Route::get('/oficinas/inscritos', [WorkshopController::class, 'enrollments'])->name('workshops.enrollments');
+    Route::put('/oficinas/inscritos/{enrollment}', [WorkshopController::class, 'updateEnrollment'])->name('workshops.enrollments.update');
+    Route::get('/oficinas/nova', [WorkshopController::class, 'create'])->name('workshops.create');
+    Route::post('/oficinas', [WorkshopController::class, 'store'])->name('workshops.store');
+    Route::get('/oficinas/{workshop}/editar', [WorkshopController::class, 'edit'])->name('workshops.edit');
+    Route::put('/oficinas/{workshop}', [WorkshopController::class, 'update'])->name('workshops.update');
+    Route::delete('/oficinas/{workshop}', [WorkshopController::class, 'destroy'])->name('workshops.destroy');
 });
 
 Route::get('/conta/eu', [AccountController::class, 'me'])->name('account.me');
@@ -60,7 +70,11 @@ Route::get('/conta/eu', [AccountController::class, 'me'])->name('account.me');
 Route::middleware('auth')->prefix('conta')->name('account.')->group(function () {
     Route::get('/', [AccountController::class, 'home'])->name('home');
     Route::get('/pedidos', [AccountController::class, 'orders'])->name('orders');
+    Route::get('/pedidos/{order}/pagar', [AccountController::class, 'pay'])->name('orders.pay');
+    Route::get('/pedidos/{order}/pagamento', [AccountController::class, 'paymentStatus'])->name('orders.payment');
+    Route::get('/pedidos/{order}/recibo', [AccountController::class, 'receipt'])->name('orders.receipt');
     Route::get('/pedidos/{order}', [AccountController::class, 'show'])->name('orders.show');
+    Route::delete('/pedidos/{order}', [AccountController::class, 'destroy'])->name('orders.destroy');
     Route::get('/finalizar', [AccountController::class, 'checkoutForm'])->name('checkout');
     Route::post('/pedidos', [AccountController::class, 'checkout'])->name('checkout.store');
     Route::get('/favoritos', [AccountController::class, 'favorites'])->name('favorites');

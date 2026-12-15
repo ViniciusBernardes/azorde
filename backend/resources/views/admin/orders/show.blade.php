@@ -12,7 +12,11 @@
         <p>{{ $item->qty }}× {{ $item->name }} — R$ {{ number_format($item->unit_price_cents * $item->qty / 100, 2, ',', '.') }}</p>
     @endforeach
     <p>Frete {{ $order->shipping_name ?: 'não informado' }}: R$ {{ number_format($order->shipping_cents / 100, 2, ',', '.') }}</p>
+    @if ($order->discount_cents)
+        <p>Desconto Pix: - R$ {{ number_format($order->discount_cents / 100, 2, ',', '.') }}</p>
+    @endif
     <p><strong>Total R$ {{ number_format($order->totalCents() / 100, 2, ',', '.') }}</strong></p>
+    <p>Pagamento: {{ $order->payment_method === 'card' ? 'Cartão' : ($order->payment_method === 'pix' ? 'Pix' : '—') }} · {{ $order->paymentStatusLabel() }}</p>
     <p>{{ $order->address }} · CEP {{ $order->cep }}</p>
 </div>
 <form class="card" method="post" action="{{ route('admin.orders.update', $order) }}">

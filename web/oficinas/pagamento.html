@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pagamento da oficina — AZORDE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <main class="wrap workshops-page" style="padding:2.5rem 0 4rem">
+      <p class="eyebrow">Oficinas</p>
+      <h1 class="section-title section-title--left" id="pay-title">Pagamento</h1>
+      <p class="section-lead section-lead--left" id="pay-lead">Carregando status…</p>
+      <div id="pay-box" class="workshop-enroll__panel" hidden></div>
+      <p style="margin-top:1.2rem"><a class="btn btn--ghost" href="/oficinas/">Voltar às oficinas</a></p>
+    </main>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var id = params.get("enrollment");
+        var title = document.getElementById("pay-title");
+        var lead = document.getElementById("pay-lead");
+        var box = document.getElementById("pay-box");
+        if (!id) {
+          lead.textContent = "Inscrição não encontrada.";
+          return;
+        }
+        function money(cents) {
+          return (Number(cents || 0) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+        function render(data) {
+          title.textContent = (data.workshop && data.workshop.title) || "Pagamento";
+          if (data.paymentStatus === "paid") {
+            lead.textContent = "Pagamento confirmado. Sua vaga está reservada.";
+            box.hidden = true;
+            return;
+          }
+          lead.textContent = data.paymentStatusLabel || "Aguardando pagamento";
+          box.hidden = false;
+          box.innerHTML =
+            "<h2>InfinitePay · " + money(data.amount) + "</h2>" +
+            "<p>Finalize Pix ou cartão no checkout seguro da InfinitePay.</p>" +
+            (data.paymentUrl
+              ? '<p style="margin-top:1rem"><a class="btn" href="' + data.paymentUrl + '">Abrir checkout</a></p>'
+              : "") +
+            '<p class="workshop-form__fine" style="margin-top:1rem">Esta página atualiza sozinha quando o pagamento for confirmado.</p>';
+        }
+        function poll() {
+          var qs = location.search.includes("order_nsu") || location.search.includes("transaction_nsu")
+            ? location.search
+            : "?enrollment=" + encodeURIComponent(id);
+          // Keep enrollment id in path; pass return params via query for confirmation.
+          var url = "/api/workshops/enrollments/" + encodeURIComponent(id);
+          if (params.get("order_nsu") || params.get("transaction_nsu") || params.get("slug")) {
+            url += "?" + params.toString();
+          }
+          fetch(url, { headers: { Accept: "application/json" } })
+            .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+            .then(function (data) {
+              render(data);
+              if (data.paymentStatus !== "paid") setTimeout(poll, 4000);
+            })
+            .catch(function () {
+              lead.textContent = "Não foi possível carregar o pagamento.";
+            });
+        }
+        poll();
+      })();
+    </script>
+  </body>
+</html>

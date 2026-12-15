@@ -113,6 +113,7 @@
             <a class="{{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}" href="{{ route('admin.settings.edit') }}">Conteúdo<small>Textos e contato</small></a>
             <a class="{{ request()->routeIs('admin.orders.*') ? 'is-active' : '' }}" href="{{ route('admin.orders.index') }}">Pedidos<small>Status e avisos</small></a>
             <a class="{{ request()->routeIs('admin.products.*') ? 'is-active' : '' }}" href="{{ route('admin.products.index') }}">Produtos<small>Peso, volume e loja</small></a>
+            <a class="{{ request()->routeIs('admin.workshops.*') ? 'is-active' : '' }}" href="{{ route('admin.workshops.index') }}">Oficinas<small>Inscrições e turmas</small></a>
             <a class="{{ request()->routeIs('admin.steps.*') ? 'is-active' : '' }}" href="{{ route('admin.steps.index') }}">Processo<small>Etapas do ofício</small></a>
             <a class="{{ request()->routeIs('admin.gallery.*') ? 'is-active' : '' }}" href="{{ route('admin.gallery.index') }}">Galeria<small>Fotos do site</small></a>
         </nav>

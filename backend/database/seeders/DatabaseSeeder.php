@@ -7,6 +7,7 @@ use App\Models\ProcessStep;
 use App\Models\Product;
 use App\Models\Setting;
 use App\Models\User;
+use App\Models\Workshop;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -39,6 +40,13 @@ class DatabaseSeeder extends Seeder
             foreach ($this->gallery() as $index => $item) {
                 GalleryItem::query()->create($item + ['sort_order' => $index]);
             }
+        }
+
+        foreach ($this->workshops() as $index => $workshop) {
+            Workshop::query()->updateOrCreate(
+                ['slug' => $workshop['slug']],
+                $workshop + ['sort_order' => $index, 'active' => true],
+            );
         }
     }
 
@@ -78,6 +86,8 @@ class DatabaseSeeder extends Seeder
             'caixa_comprimento' => '20',
             'caixa_largura' => '16',
             'caixa_altura' => '10',
+            'infinitepay_api_key' => '',
+            'infinitepay_handle' => '',
         ];
     }
 
@@ -122,6 +132,56 @@ class DatabaseSeeder extends Seeder
             ['image' => '/assets/fotos/retrato-baiacu.jpg', 'alt' => 'Isabela com as canecas baiacu'],
             ['image' => '/assets/fotos/prato-textura.jpg', 'alt' => 'Prato texturizado e bandeja floral'],
             ['image' => '/assets/fotos/galeria-sorrisos.jpg', 'alt' => 'Isabela entre duas peças de cerâmica'],
+        ];
+    }
+
+    private function workshops(): array
+    {
+        $shared = [
+            'category' => 'Oficina de Cerâmica',
+            'instructor' => 'Isabela Malheiros',
+            'tagline' => 'Uma experiência criativa para desacelerar, se conectar e criar com as próprias mãos.',
+            'includes' => [
+                'Material e queima inclusos',
+                'Você cria suas peças e leva para casa depois de prontas',
+                'Não é necessário ter experiência',
+            ],
+            'pix_key' => '(38) 99735-1632',
+            'pix_name' => 'Isabela Rodrigues Malheiros',
+            'location' => 'Azorde Estúdio',
+            'observation' => 'As peças prontas devem ser retiradas em até 1 mês.',
+            'whatsapp' => '5538997351632',
+        ];
+
+        return [
+            $shared + [
+                'slug' => 'kit-cafe-da-manha',
+                'title' => 'Kit Café da Manhã',
+                'subtitle' => 'modelagem e esmaltação',
+                'schedule_label' => 'Quartas-feiras, das 18h às 21h',
+                'sessions' => [
+                    ['date' => '06/01', 'label' => '1º encontro — modelagem'],
+                    ['date' => '20/01', 'label' => '2º encontro — esmaltação'],
+                ],
+                'price_cents' => 38000,
+                'cover_image' => '/assets/oficinas/kit-cafe-capa.jpg',
+                'detail_image' => '/assets/oficinas/kit-cafe-detalhe.jpg',
+                'spots' => 8,
+            ],
+            $shared + [
+                'slug' => 'petisqueira',
+                'title' => 'Petisqueira',
+                'subtitle' => 'modelagem e esmaltação',
+                'schedule_label' => 'Sábados, das 9h às 12h',
+                'sessions' => [
+                    ['date' => '09/01', 'label' => '1º encontro — modelagem'],
+                    ['date' => '23/01', 'label' => '2º encontro — esmaltação'],
+                ],
+                'price_cents' => 40000,
+                'cover_image' => '/assets/oficinas/petisqueira-capa.jpg',
+                'detail_image' => '/assets/oficinas/petisqueira-detalhe.jpg',
+                'spots' => 8,
+            ],
         ];
     }
 }

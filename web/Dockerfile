@@ -7,3 +7,5 @@ COPY assets /usr/share/nginx/html/assets/
 COPY adm /usr/share/nginx/html/adm/
 COPY produtos /usr/share/nginx/html/produtos/
 COPY carrinho /usr/share/nginx/html/carrinho/
+COPY oficinas /usr/share/nginx/html/oficinas/
+
