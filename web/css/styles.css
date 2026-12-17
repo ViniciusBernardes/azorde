@@ -1194,7 +1194,7 @@ body.menu-open {
 .workshops-intro {
   position: relative;
   overflow: hidden;
-  padding: 2.2rem 0 2.8rem;
+  padding: 1.15rem 0 1rem;
   background:
     linear-gradient(120deg, rgba(246, 243, 238, 0.92) 34%, rgba(246, 243, 238, 0.55) 62%, rgba(246, 243, 238, 0.2) 100%),
     radial-gradient(circle at 80% 20%, rgba(181, 129, 90, 0.12), transparent 42%);
@@ -1229,20 +1229,21 @@ body.menu-open {
 
 .workshops-intro__visual img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: 62% 50%;
   border-radius: 2px;
   animation: workshopReveal 0.9s ease both;
 }
 
 .workshops-board {
-  padding-top: 0.5rem;
+  padding-top: 0.15rem;
 }
 
 .workshops-list {
   display: grid;
   gap: 3.2rem;
-  margin: 1.8rem 0 3.2rem;
+  margin: 1rem 0 3.2rem;
 }
 
 .workshops-loading {
@@ -1628,11 +1629,12 @@ body.menu-open {
   .workshops-intro__grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
     gap: 3rem;
-    min-height: min(72vh, 640px);
+    align-items: center;
+    min-height: 0;
   }
 
   .workshops-intro__visual img {
-    max-height: 640px;
+    max-height: 420px;
   }
 
   .workshop-card {
