@@ -48,6 +48,36 @@ class Workshop extends Model
         return $this->hasMany(WorkshopEnrollment::class);
     }
 
+    public function occupyingEnrollments(): HasMany
+    {
+        return $this->enrollments()->occupying();
+    }
+
+    public function occupiedCount(): int
+    {
+        if (array_key_exists('occupied_count', $this->attributes)) {
+            return (int) $this->attributes['occupied_count'];
+        }
+
+        return $this->occupyingEnrollments()->count();
+    }
+
+    public function remainingSpots(): ?int
+    {
+        if ($this->spots === null) {
+            return null;
+        }
+
+        return max(0, $this->spots - $this->occupiedCount());
+    }
+
+    public function hasOpenSpot(): bool
+    {
+        $remaining = $this->remainingSpots();
+
+        return $remaining === null || $remaining > 0;
+    }
+
     public function imageUrl(?string $path = null): string
     {
         $image = $path ?? $this->cover_image;
@@ -83,6 +113,9 @@ class Workshop extends Model
             'coverImage' => $this->imageUrl($this->cover_image),
             'detailImage' => $this->imageUrl($this->detail_image),
             'spots' => $this->spots,
+            'occupied' => $this->occupiedCount(),
+            'remaining' => $this->remainingSpots(),
+            'full' => ! $this->hasOpenSpot(),
         ];
     }
 }

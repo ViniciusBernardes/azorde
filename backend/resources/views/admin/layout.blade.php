@@ -41,7 +41,7 @@
         .workspace { min-width: 0; }
         .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.6rem; background: rgba(255,252,248,.9); border-bottom: 1px solid var(--line); position: sticky; top: 0; }
         .topbar p { margin: 0; color: var(--muted); font-size: .88rem; }
-        main { width: min(1040px, calc(100% - 2.4rem)); margin: 0 auto; padding: 1.6rem 0 3rem; }
+        main { width: min(1180px, calc(100% - 2.4rem)); margin: 0 auto; padding: 1.6rem 0 3rem; }
         h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 2.1rem; margin: 0; letter-spacing: .02em; }
         .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
         .lead { margin: .3rem 0 0; color: var(--muted); font-weight: 300; max-width: 42rem; }
@@ -55,7 +55,7 @@
         .field-grid label { margin-top: 0; }
         .form-actions { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; margin: .25rem 0 1.5rem; position: sticky; bottom: .75rem; padding: .75rem .9rem; background: rgba(255,252,248,.92); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(6px); }
         label { display: block; font-size: .8rem; font-weight: 500; margin: .85rem 0 .3rem; color: var(--ink); }
-        input[type=text], input[type=email], input[type=password], input[type=number], input[type=file], textarea {
+        input[type=text], input[type=email], input[type=password], input[type=number], input[type=file], input[type=tel], textarea {
             width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; color: var(--ink);
         }
         textarea { min-height: 6rem; resize: vertical; }
@@ -72,8 +72,15 @@
         th, td { text-align: left; padding: .8rem .9rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
         th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
         tr:last-child td { border-bottom: 0; }
+        .table-card th:last-child,
+        .table-card td:last-child {
+            position: sticky;
+            right: 0;
+            background: var(--paper);
+            box-shadow: -10px 0 12px -12px rgba(36, 48, 40, .35);
+        }
         .table-title { font-weight: 500; }
-        .meta { color: var(--muted); font-size: .86rem; white-space: nowrap; }
+        .meta { color: var(--muted); font-size: .86rem; }
         .thumb { width: 52px; height: 68px; object-fit: cover; border-radius: 6px; background: #eee; }
         .thumb--lg { width: 96px; height: 124px; margin-top: .65rem; display: block; }
         .content-preview { display: block; width: min(100%, 420px); height: 220px; object-fit: cover; border-radius: 10px; margin: .35rem 0 .55rem; background: #eee; }

@@ -9,6 +9,7 @@ use App\Models\WorkshopEnrollment;
 use App\Services\InfinitePayClient;
 use App\Services\PaymentRecorder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Throwable;
 
@@ -20,6 +21,7 @@ class WorkshopController extends Controller
             ->where('active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
+            ->withCount(['enrollments as occupied_count' => fn ($query) => $query->occupying()])
             ->get()
             ->map(fn (Workshop $workshop) => $workshop->toPublic())
             ->values();
@@ -29,15 +31,17 @@ class WorkshopController extends Controller
 
     public function show(string $slug)
     {
-        $workshop = Workshop::query()->where('slug', $slug)->where('active', true)->firstOrFail();
+        $workshop = Workshop::query()
+            ->where('slug', $slug)
+            ->where('active', true)
+            ->withCount(['enrollments as occupied_count' => fn ($query) => $query->occupying()])
+            ->firstOrFail();
 
         return response()->json($workshop->toPublic());
     }
 
     public function enroll(Request $request, string $slug, InfinitePayClient $infinitePay)
     {
-        $workshop = Workshop::query()->where('slug', $slug)->where('active', true)->firstOrFail();
-
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:180'],
@@ -56,22 +60,43 @@ class WorkshopController extends Controller
             return response()->json(['message' => 'Pagamento indisponível. Configure a InfinitePay no painel.'], 503);
         }
 
-        $enrollment = WorkshopEnrollment::query()->create([
-            'workshop_id' => $workshop->id,
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'phone' => $data['phone'],
-            'cpf' => $cpf,
-            'notes' => $data['notes'] ?? null,
-            'status' => 'aguardando_pagamento',
-            'payment_method' => $data['payment_method'],
-            'payment_status' => 'waiting',
-            'amount_cents' => $workshop->price_cents,
-        ]);
+        $created = DB::transaction(function () use ($slug, $data, $cpf) {
+            $workshop = Workshop::query()
+                ->where('slug', $slug)
+                ->where('active', true)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $enrollment->forceFill([
-            'reference' => 'OF-'.str_pad((string) $enrollment->id, 5, '0', STR_PAD_LEFT),
-        ])->save();
+            if (! $workshop->hasOpenSpot()) {
+                return ['error' => 'Esta oficina está com as vagas esgotadas.', 'status' => 409];
+            }
+
+            $enrollment = WorkshopEnrollment::query()->create([
+                'workshop_id' => $workshop->id,
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'phone' => $data['phone'],
+                'cpf' => $cpf,
+                'notes' => $data['notes'] ?? null,
+                'status' => 'aguardando_pagamento',
+                'payment_method' => $data['payment_method'],
+                'payment_status' => 'waiting',
+                'amount_cents' => $workshop->price_cents,
+            ]);
+
+            $enrollment->forceFill([
+                'reference' => 'OF-'.str_pad((string) $enrollment->id, 5, '0', STR_PAD_LEFT),
+            ])->save();
+
+            return ['workshop' => $workshop, 'enrollment' => $enrollment];
+        });
+
+        if (isset($created['error'])) {
+            return response()->json(['message' => $created['error']], $created['status']);
+        }
+
+        $workshop = $created['workshop'];
+        $enrollment = $created['enrollment'];
 
         $returnUrl = url('/oficinas/pagamento.html?enrollment='.$enrollment->id);
         $webhookUrl = url('/api/infinitepay/webhook');

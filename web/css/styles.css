@@ -1377,6 +1377,11 @@ body.menu-open {
   font-size: 0.92rem;
 }
 
+.workshop-card__footer .btn[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 .workshop-card__footer {
   display: flex;
   flex-wrap: wrap;

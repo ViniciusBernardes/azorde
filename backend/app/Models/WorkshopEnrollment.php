@@ -40,6 +40,16 @@ class WorkshopEnrollment extends Model
         return $this->belongsTo(Workshop::class);
     }
 
+    public function scopeOccupying($query)
+    {
+        return $query->where('status', '!=', 'cancelada');
+    }
+
+    public function occupiesSpot(): bool
+    {
+        return $this->status !== 'cancelada';
+    }
+
     public function paymentStatusLabel(): string
     {
         return match ($this->payment_status) {

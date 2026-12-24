@@ -23,6 +23,27 @@
     });
   }
 
+  function spotsHtml(w) {
+    var place = w.location ? esc(w.location) : "";
+    var spots = "";
+    if (w.full) {
+      spots = "vagas esgotadas";
+    } else if (w.remaining != null) {
+      spots =
+        w.remaining +
+        (Number(w.remaining) === 1 ? " vaga restante" : " vagas restantes");
+    } else {
+      spots = "vagas limitadas";
+    }
+    if (!place && !spots) return "";
+    return (
+      '<p class="workshop-card__place">' +
+      (place ? place + " · " : "") +
+      spots +
+      "</p>"
+    );
+  }
+
   function sessionsHtml(sessions) {
     if (!sessions || !sessions.length) return "";
     return (
@@ -109,13 +130,13 @@
       money(w.price) +
       "</p>" +
       '<p class="workshop-card__price-note">Pix ou cartão via InfinitePay</p>' +
-      (w.location
-        ? '<p class="workshop-card__place">' + esc(w.location) + " · vagas limitadas</p>"
-        : "") +
+      spotsHtml(w) +
       "</div>" +
-      '<a class="btn" href="#inscricao" data-pick-workshop="' +
-      esc(w.slug) +
-      '">Inscrever-se</a>' +
+      (w.full
+        ? '<span class="btn" aria-disabled="true">Vagas esgotadas</span>'
+        : '<a class="btn" href="#inscricao" data-pick-workshop="' +
+          esc(w.slug) +
+          '">Inscrever-se</a>') +
       "</div>" +
       (w.observation ? '<p class="workshop-card__note">' + esc(w.observation) + "</p>" : "") +
       "</div>" +
@@ -143,7 +164,15 @@
       "</span>" +
       "<span>" +
       money(w.price) +
-      "</span>";
+      "</span>" +
+      (w.full
+        ? "<span>Vagas esgotadas</span>"
+        : w.remaining != null
+          ? "<span>" +
+            w.remaining +
+            (Number(w.remaining) === 1 ? " vaga restante" : " vagas restantes") +
+            "</span>"
+          : "");
   }
 
   function fillSelect(items) {
@@ -157,6 +186,7 @@
           esc(w.title) +
           " — " +
           money(w.price) +
+          (w.full ? " — esgotada" : "") +
           "</option>"
         );
       })
@@ -266,6 +296,13 @@
       var slug = select.value;
       if (!slug) {
         setStatus("Escolha uma oficina.", false);
+        return;
+      }
+      var chosen = workshops.find(function (item) {
+        return item.slug === slug;
+      });
+      if (chosen && chosen.full) {
+        setStatus("Esta oficina está com as vagas esgotadas.", false);
         return;
       }
       var methodEl = form.querySelector('input[name="payment_method"]:checked');

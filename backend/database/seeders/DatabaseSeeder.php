@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
         }
 
         foreach ($this->workshops() as $index => $workshop) {
-            Workshop::query()->updateOrCreate(
+            Workshop::query()->firstOrCreate(
                 ['slug' => $workshop['slug']],
                 $workshop + ['sort_order' => $index, 'active' => true],
             );

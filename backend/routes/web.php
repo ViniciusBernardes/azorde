@@ -59,11 +59,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('/oficinas', [WorkshopController::class, 'index'])->name('workshops.index');
     Route::get('/oficinas/inscritos', [WorkshopController::class, 'enrollments'])->name('workshops.enrollments');
+    Route::post('/oficinas/inscritos', [WorkshopController::class, 'storeEnrollment'])->name('workshops.enrollments.store');
     Route::put('/oficinas/inscritos/{enrollment}', [WorkshopController::class, 'updateEnrollment'])->name('workshops.enrollments.update');
+    Route::delete('/oficinas/inscritos/{enrollment}', [WorkshopController::class, 'destroyEnrollment'])->name('workshops.enrollments.destroy');
     Route::get('/oficinas/nova', [WorkshopController::class, 'create'])->name('workshops.create');
     Route::post('/oficinas', [WorkshopController::class, 'store'])->name('workshops.store');
     Route::get('/oficinas/{workshop}/editar', [WorkshopController::class, 'edit'])->name('workshops.edit');
     Route::put('/oficinas/{workshop}', [WorkshopController::class, 'update'])->name('workshops.update');
+    Route::put('/oficinas/{workshop}/vagas', [WorkshopController::class, 'updateSpots'])->name('workshops.spots');
     Route::delete('/oficinas/{workshop}', [WorkshopController::class, 'destroy'])->name('workshops.destroy');
 });
 

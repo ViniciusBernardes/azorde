@@ -4,10 +4,58 @@
 <div class="page-head">
     <div>
         <h1>Inscritos</h1>
-        <p class="lead">Dados cadastrais enviados pelo formulário do site.</p>
+        <p class="lead">Inscreva alguém no ateliê, ajuste o status ou remova o inscrito para liberar a vaga.</p>
     </div>
     <a class="btn ghost" href="{{ route('admin.workshops.index') }}">Oficinas</a>
 </div>
+
+@if ($errors->any())
+    <p class="error">{{ $errors->first() }}</p>
+@endif
+
+<form class="card" method="post" action="{{ route('admin.workshops.enrollments.store') }}">
+    @csrf
+    <h2>Inscrever manualmente</h2>
+    <p class="hint">Use para quem combinou a vaga pelo WhatsApp ou pagou fora do site. A inscrição ocupa uma vaga.</p>
+    <div class="field-grid field-grid--2">
+        <div>
+            <label for="workshop_id_manual">Oficina</label>
+            <select id="workshop_id_manual" name="workshop_id" required style="width:100%;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;font:inherit">
+                <option value="">Escolha a oficina</option>
+                @foreach ($workshops as $workshop)
+                    <option value="{{ $workshop->id }}" @selected((string) old('workshop_id', $filterWorkshopId) === (string) $workshop->id)>
+                        {{ $workshop->title }}
+                        ({{ $workshop->occupiedCount() }}{{ $workshop->spots ? '/'.$workshop->spots : '' }})
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        <div>
+            <label for="name">Nome completo</label>
+            <input id="name" name="name" type="text" value="{{ old('name') }}" required>
+        </div>
+        <div>
+            <label for="phone">WhatsApp</label>
+            <input id="phone" name="phone" type="text" value="{{ old('phone') }}" required>
+        </div>
+        <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" value="{{ old('email') }}" required>
+        </div>
+        <div>
+            <label for="cpf">CPF opcional</label>
+            <input id="cpf" name="cpf" type="text" value="{{ old('cpf') }}" placeholder="000.000.000-00">
+        </div>
+        <div>
+            <label for="notes">Observação opcional</label>
+            <input id="notes" name="notes" type="text" value="{{ old('notes') }}">
+        </div>
+    </div>
+    <label class="check"><input type="checkbox" name="paid" value="1" @checked(old('paid', true))> Já pago / vaga confirmada</label>
+    <div class="form-actions" style="position:static;margin-top:1rem">
+        <button type="submit">Inscrever</button>
+    </div>
+</form>
 
 <form class="card" method="get" action="{{ route('admin.workshops.enrollments') }}">
     <label for="workshop_id">Filtrar por oficina</label>
@@ -50,7 +98,7 @@
             </td>
             <td>{{ $enrollment->workshop?->title }}</td>
             <td>
-                <span class="meta">{{ $enrollment->payment_method === 'card' ? 'Cartão' : ($enrollment->payment_method === 'pix' ? 'Pix' : '—') }}</span><br>
+                <span class="meta">{{ $enrollment->payment_method === 'card' ? 'Cartão' : ($enrollment->payment_method === 'pix' ? 'Pix' : ($enrollment->payment_method === 'manual' ? 'Manual' : '—')) }}</span><br>
                 <span class="badge {{ $enrollment->payment_status === 'paid' ? '' : 'badge--star' }}">{{ $enrollment->paymentStatusLabel() }}</span>
                 @if ($enrollment->reference)<div class="meta">{{ $enrollment->reference }}</div>@endif
             </td>
@@ -65,6 +113,11 @@
                     };
                 @endphp
                 <span class="{{ $badge }}">{{ $enrollment->status }}</span>
+                @if ($enrollment->occupiesSpot())
+                    <div class="meta">Ocupa vaga</div>
+                @else
+                    <div class="meta">Vaga livre</div>
+                @endif
             </td>
             <td>
                 <form method="post" action="{{ route('admin.workshops.enrollments.update', $enrollment) }}" class="row">
@@ -75,6 +128,10 @@
                         @endforeach
                     </select>
                     <button class="ghost" type="submit">Salvar</button>
+                </form>
+                <form method="post" action="{{ route('admin.workshops.enrollments.destroy', $enrollment) }}" onsubmit="return confirm('Remover {{ $enrollment->name }} e liberar a vaga?')" style="margin-top:.45rem">
+                    @csrf @method('delete')
+                    <button class="ghost" type="submit">Remover e liberar vaga</button>
                 </form>
             </td>
         </tr>
